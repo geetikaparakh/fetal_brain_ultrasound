@@ -46,9 +46,27 @@ An automatic shape and confidence check passed **1673 of 1737 images (96.3%)**. 
 - Hydranencephaly is excluded, leaving 12 classes.
 - The 47 other images with failed masks are excluded, leaving 1670 images.
 - Model, training settings and fold assignments are the same as in the earlier baseline.
-- Notebook: `fetal_brain_effb0_unetseg_12cls.ipynb`
+- Notebook: `fetal_brain_effb0_kaggle.ipynb` (Kaggle copy of `fetal_brain_effb0_unetseg_12cls.ipynb`)
 
-**Results:** pending.
+**Results** (run on Kaggle GPU, 19 minutes, 5-fold mean ± std):
+
+| Measure | U-Net crop |
+|---|---|
+| Macro-F1 | 0.948 ± 0.023 |
+| Balanced accuracy | 0.950 ± 0.021 |
+| Accuracy | 0.952 ± 0.017 |
+| Macro AUROC | 0.996 ± 0.002 |
+
+| Input | Images | Macro-F1 |
+|---|---|---|
+| Full image | 1717 | 0.957 ± 0.021 |
+| Ellipse skull crop | 1717 | 0.927 ± 0.015 |
+| U-Net crop | 1670 | 0.948 ± 0.023 |
+
+- Abnormal scans predicted normal: 1 of 1389. Normal scans predicted abnormal: 3 of 281.
+- Weakest class: colpocephaly (F1 0.857), mostly confused with moderate ventriculomegaly.
+- Fold 3 is lower than the others (macro-F1 0.907).
+- Grad-CAM (fold 0, a few examples): many maps are centred inside the head, but some still fall on the skull rim or the blacked-out area. The shortcut problem is reduced by the masking of the background, not shown to be solved.
 
 The earlier baselines used 1717 images, so the comparison is close but not exactly like-for-like.
 
